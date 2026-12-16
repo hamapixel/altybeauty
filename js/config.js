@@ -5,8 +5,8 @@
  * Ne jamais utiliser un numéro d'exemple en production.
  */
 window.ALTY_CONFIG = Object.freeze({
-  whatsapp: "",
-  telephone: "",
+  whatsapp: "22374980744",
+  telephone: "+22374980744",
   instagram: "",
   facebook: "",
   tiktok: "",
