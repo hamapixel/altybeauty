@@ -98,3 +98,24 @@
 @media(max-width:1080px){.footer-top{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}.footer-column--contact{grid-column:auto}}
 @media(max-width:760px){.footer{padding-top:42px}.footer-top{gap:28px 18px;padding-bottom:32px}.footer-brand,.footer-column--contact{grid-column:1/-1}.footer-column{gap:8px}.footer-column h3{font-size:14px;margin:0 0 6px}.footer-column>a{font-size:13px;padding:5px 0}.footer-bottom{flex-direction:column;align-items:center;text-align:center;gap:12px;padding:20px 0 76px;font-size:12px}.footer-bottom span:nth-child(2){display:block}.footer-brand>p{margin:16px 0}.footer-column--contact p{max-width:100%}}
 @media(max-width:340px){.footer-top{grid-template-columns:minmax(0,1fr)}.footer-brand,.footer-column--contact{grid-column:auto}}
+
+/* Editorial beauty experience */
+.service-card{position:relative;isolation:isolate;overflow:hidden;border-radius:12px;min-height:330px;color:white;background:#310a1d;box-shadow:0 12px 30px #310a1d22;transform-style:preserve-3d}
+.service-card::before{content:"";position:absolute;inset:0;z-index:-2;background-image:var(--service-photo);background-size:cover;background-position:center;transition:transform .85s cubic-bezier(.2,.7,.2,1)}
+.service-card::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#26081865 0%,#260818b0 45%,#260818f5 100%)}
+.service-card:nth-child(1){--service-photo:url('https://images.pexels.com/photos/36441633/pexels-photo-36441633.jpeg?auto=compress&cs=tinysrgb&w=800')}
+.service-card:nth-child(2){--service-photo:url('https://images.pexels.com/photos/8422334/pexels-photo-8422334.jpeg?auto=compress&cs=tinysrgb&w=800')}
+.service-card:nth-child(3){--service-photo:url('https://images.pexels.com/photos/4992064/pexels-photo-4992064.jpeg?auto=compress&cs=tinysrgb&w=800')}
+.service-card:nth-child(4){--service-photo:url('https://images.pexels.com/photos/16780860/pexels-photo-16780860.jpeg?auto=compress&cs=tinysrgb&w=800')}
+.service-card:nth-child(5){--service-photo:url('https://images.pexels.com/photos/33927084/pexels-photo-33927084.jpeg?auto=compress&cs=tinysrgb&w=800')}
+.service-card:nth-child(6){--service-photo:url('https://images.pexels.com/photos/7500799/pexels-photo-7500799.jpeg?auto=compress&cs=tinysrgb&w=800')}
+.service-card h3,.service-card p,.service-card a,.service-card__number,.service-card .service-icon{color:#fff!important}.service-card a{border-color:#ffffff66}.service-card .service-icon{color:#ffd3df!important}
+.service-card:hover::before{transform:scale(1.12)}
+.quote-banner{background:linear-gradient(100deg,#350a20ed,#650e32bd),url('https://images.pexels.com/photos/20268009/pexels-photo-20268009.jpeg?auto=compress&cs=tinysrgb&w=1600') center 40%/cover}
+.booking-section{background:linear-gradient(110deg,#350a20f5,#650e32d9),url('https://images.pexels.com/photos/34049570/pexels-photo-34049570.jpeg?auto=compress&cs=tinysrgb&w=1600') center/cover}
+.footer{background:linear-gradient(100deg,#250717fa,#310a1de8),url('https://images.pexels.com/photos/36441633/pexels-photo-36441633.jpeg?auto=compress&cs=tinysrgb&w=1400') center/cover}
+.hero__image-shell img{animation:beauty-zoom 12s ease-in-out infinite alternate}
+@keyframes beauty-zoom{from{transform:scale(1)}to{transform:scale(1.08)}}
+@media(hover:hover) and (pointer:fine){.service-card.tilt-ready{transition:transform .18s ease-out,box-shadow .3s ease;transform:perspective(1000px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(var(--lift,0px))}.service-card.tilt-ready:hover{box-shadow:0 24px 48px #310a1d44}.footer-column>a{transition:color .2s,translate .25s}.footer-column>a:hover{translate:4px 0}}
+@media(max-width:760px){.service-card{min-height:285px}.footer{background-position:center}.service-card h3{overflow-wrap:anywhere}}
+@media(prefers-reduced-motion:reduce){.hero__image-shell img{animation:none}.service-card.tilt-ready{transform:none!important}.service-card::before{transition:none}}
