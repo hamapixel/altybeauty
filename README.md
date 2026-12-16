@@ -1,50 +1,38 @@
-# ALTY BEAUTY — Site vitrine premium
+# ALTY BEAUTY — Site vitrine rouge premium
 
-Site vitrine statique, responsive et en français pour **ALTY BEAUTY**, salon de coiffure à **T-Golf, Bamako**.
+Salon de coiffure et maquillage à T-Golf, Bamako. Prestations : tresses, coiffure femme, maquillage, coiffure et makeup de mariée, fêtes et cérémonies.
 
-## Démarrer
+## Voir le site en local
 
-- Ouvrez `index.html` dans Chrome, Edge ou Firefox : aucune installation nécessaire.
-- Pour travailler avec VS Code, utilisez l’extension *Live Server* ou lancez `python -m http.server 8080` dans ce dossier, puis ouvrez `http://localhost:8080`.
-- Hébergement : envoyez tout le dossier sur un hébergement statique (Hostinger, Netlify, Cloudflare Pages, GitHub Pages, etc.). La racine du site doit contenir `index.html`.
+Dans VS Code, ouvrir `index.html` avec **Live Server**. Pas besoin de Python, Docker, base de données ou installation npm.
 
-## Configuration avant publication — indispensable
+## Mettre à jour le dossier local
 
-Dans `js/config.js`, ajoutez :
-
-1. `whatsapp` : numéro officiel **validé par ALTY BEAUTY** au format international sans `+` ni espace, comme `2237XXXXXXXX` (exemple de format uniquement).
-2. `telephone` : numéro public (si différent).
-3. `instagram`, `facebook`, `tiktok` : liens officiels en `https://`.
-4. `mapsUrl` : adresse Google Maps exacte, pas seulement le secteur T-Golf.
-
-Puis dans `index.html` :
-
-- Remplacez les **photographies d'illustration** par de **vraies photos du salon**, avec autorisation pour publier les personnes photographiées. Les photos actuelles sont distantes et nécessitent Internet ; elles ne représentent pas ALTY BEAUTY.
-- Remplacez les **deux témoignages démo** par de **vrais avis validés**. Aucun faux avis ou fausse note n’est présenté comme réel.
-- Confirmez les **services réellement proposés**, les prestations événementielles et les textes descriptifs avec le salon.
-- Ajoutez le **point GPS exact**, les indications d'accès, les horaires d'ouverture, les éventuels tarifs et le numéro.
-- Corrigez les textes de FAQ selon la politique réelle du salon.
-- Pour partager sur les réseaux, `og:image` doit être une URL complète en HTTPS sur le domaine définitif (le visuel SVG local sert de référence visuelle).
-
-## Comment fonctionne le formulaire
-
-- Un formulaire crée un message WhatsApp contenant nom, téléphone, prestation, date, créneau et précision. **Il ne bloque aucun créneau et n'enregistre aucune donnée.**
-- Tant que le vrai numéro du salon n'est pas configuré, un aperçu du message et un bouton **Copier** sont proposés ; rien n'est envoyé à une adresse fictive.
-- Une fois le vrai numéro saisi, le bouton ouvre WhatsApp avec le message préparé. Le rendez-vous doit toujours être **confirmé par le salon**.
-
-## Fichiers
-
-```text
-index.html           SEO, sections et structure HTML
-css/style.css        design, animations et responsive
-js/config.js         coordonnées et réseaux officiels
-js/app.js            navigation, galerie, FAQ, formulaire
-assets/favicon.svg   favicon
-assets/social-preview.svg  visuel de partage de référence
+```powershell
+cd "$HOME\Desktop\altybeauty"
+git switch feature/site-vitrine-premium
+git pull --ff-only origin feature/site-vitrine-premium
 ```
 
-## Détails techniques
+## Photos véritables
 
-Sans framework, zéro dépendance JavaScript, adapté au mobile et compatible avec un hébergement simple. Polices Google Fonts facultatives avec alternatives locales ; images Unsplash de démonstration à remplacer. Effets désactivés si l'utilisateur demande moins d'animation. Navigation au clavier, `aria`, support des dialogues natifs, chargement différé des images, SEO basique et balisage Schema.org.
+Aucune photo fictive de cliente n'est utilisée. Les emplacements rouges (accueil, intérieur du salon et six cartes galerie) attendent les vraies photos **autorisées** d'ALTY BEAUTY.
 
-© 2026 ALTY BEAUTY — Maquette éditoriale, données commerciales à valider avant mise en ligne.
+Pour une carte galerie, placer une photo dans `assets/photos/`, puis remplacer son `<article class="gallery-item gallery-item--placeholder ...">…</article>` dans `index.html` par :
+
+```html
+<button class="gallery-item reveal" type="button"
+        data-category="maquillage" data-caption="Maquillage ALTY BEAUTY">
+  <img src="assets/photos/makeup.webp" alt="Maquillage réalisé par le salon" loading="lazy">
+  <span class="gallery-item__label">MAQUILLAGE</span>
+  <span class="gallery-item__plus" aria-hidden="true">↗</span>
+</button>
+```
+
+Pour l'accueil, remplacer `<div class="hero-photo-placeholder">…</div>` par `<img src="assets/photos/hero.webp" alt="Réalisation ALTY BEAUTY" fetchpriority="high">`. Pour le salon, remplacer le bloc `story-photo-placeholder` par une image. Les boutons galerie avec image ouvrent la lightbox ; les espaces d'attente restent non cliquables.
+
+## Avant publication
+
+Renseigner le **vrai numéro WhatsApp** et les réseaux officiels dans `js/config.js`, l'adresse précise, les horaires et les tarifs si confirmés. Ne publier que des **vrais avis** autorisés. Le formulaire prépare une demande, **il ne réserve aucun créneau automatiquement**. Sans numéro validé, le message est simplement copiable.
+
+Les filtres, le menu mobile et la FAQ restent interactifs, sans framework ni backend.
