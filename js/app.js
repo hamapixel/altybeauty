@@ -59,7 +59,7 @@
   // Lightbox avec navigation clavier, clic arrière-plan et image agrandie.
   const lightbox = $('#lightbox');
   let activePhoto = 0;
-  const getVisiblePhotos = () => $$('.gallery-item:not([hidden])');
+  const getVisiblePhotos = () => $('button.gallery-item:not([hidden])');
   function showPhoto(index) {
     const items = getVisiblePhotos(); if (!items.length) return;
     activePhoto = (index + items.length) % items.length;
@@ -67,9 +67,9 @@
     const img = $('img', item);
     $('#lightbox-image').src = img.currentSrc || img.src;
     $('#lightbox-image').alt = img.alt;
-    $('#lightbox-caption').textContent = `${item.dataset.caption} · Photo d'illustration`;
+    $('#lightbox-caption').textContent = `${item.dataset.caption} · Réalisation ALTY BEAUTY`;
   }
-  $$('.gallery-item').forEach(item => item.addEventListener('click', () => {
+  $('button.gallery-item').forEach(item => item.addEventListener('click', () => {
     const items = getVisiblePhotos(); showPhoto(items.indexOf(item));
     if (typeof lightbox.showModal === 'function') lightbox.showModal();
   }));
